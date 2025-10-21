@@ -1,0 +1,38 @@
+@model List<TravelBookingSystem.Models.TravelPackage>
+
+@{
+    ViewData["Title"] = "Available Packages";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Package</th>
+            <th>Destination</th>
+            <th>Duration</th>
+            <th>Price</th>
+            <th>Available Seats</th>
+            <th>Departure</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var p in Model)
+    {
+        <tr>
+            <td>@p.PackageName</td>
+            <td>@p.Destination</td>
+            <td>@p.Duration days</td>
+            <td>@p.Price.ToString("C")</td>
+            <td>@p.AvailableSeats</td>
+            <td>@p.DepartureDate.ToString("yyyy-MM-dd")</td>
+            <td>
+                <a asp-controller="Travel" asp-action="Details" asp-route-id="@p.PackageId">Details</a> |
+                <a asp-controller="Travel" asp-action="Book" asp-route-id="@p.PackageId">Book</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

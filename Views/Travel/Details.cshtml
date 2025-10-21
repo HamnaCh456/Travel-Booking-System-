@@ -1,0 +1,25 @@
+@{
+    ViewData["Title"] = "Package Details";
+    var pkg = ViewBag.Package as TravelBookingSystem.Models.TravelPackage;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (pkg == null)
+{
+    <p>Package not found.</p>
+}
+else
+{
+    <dl class="row">
+        <dt class="col-sm-3">Package Name</dt><dd class="col-sm-9">@pkg.PackageName</dd>
+        <dt class="col-sm-3">Destination</dt><dd class="col-sm-9">@pkg.Destination</dd>
+        <dt class="col-sm-3">Duration</dt><dd class="col-sm-9">@pkg.Duration days</dd>
+        <dt class="col-sm-3">Price</dt><dd class="col-sm-9">@pkg.Price.ToString("C")</dd>
+        <dt class="col-sm-3">Available Seats</dt><dd class="col-sm-9">@pkg.AvailableSeats</dd>
+        <dt class="col-sm-3">Departure Date</dt><dd class="col-sm-9">@pkg.DepartureDate.ToString("yyyy-MM-dd")</dd>
+    </dl>
+
+    <a asp-controller="Travel" asp-action="Book" asp-route-id="@pkg.PackageId" class="btn btn-primary">Book Now</a>
+    <a asp-controller="Travel" asp-action="Index" class="btn btn-secondary">Back to List</a>
+}

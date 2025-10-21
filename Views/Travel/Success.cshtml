@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Booking Result";
+    var message = ViewBag.Message as string;
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (!string.IsNullOrEmpty(message))
+{
+    <div class="alert alert-info">@message</div>
+}
+else
+{
+    <div class="alert alert-warning">No message provided.</div>
+}
+
+<a asp-controller="Travel" asp-action="Index" class="btn btn-primary">Back to Packages</a>
